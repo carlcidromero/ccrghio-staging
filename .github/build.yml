@@ -1,0 +1,55 @@
+name: Build site
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout side repo
+        uses: actions/checkout@4
+
+      - name: Fetch shared content (raw GitHub)
+        run: |
+          mkdir -p content/pages/home
+          curl -L \
+          https://raw.githubusercontent.com/carlcidromero/content/refs/heads/develop/pages/home/about-me.md \
+            -o content/pages/home/about-me.md
+
+      - name: Inspect fetched content (debug)
+        run: |
+          echo "Fetched content:"
+          cat content/pages/home/about-me.md
+
+      - name: Fetch shared CSS
+        run: |
+          mkdir -p ui/styles
+          curl -L \
+          https://raw.githubusercontent.com/carlcidromero/ui/refs/heads/develop/build/output.css \
+            -o ui/styles/output.css
+
+      - name: Inspect fetched css
+        run: |
+          echo "Fetched css:"
+          cat ui/styles/output.css
+
+      - name: Setup NodeJS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build HTML
+        run: node ./scripts/build/prod.js
+
+      - name: Upload artifact (for Pages)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+ 
