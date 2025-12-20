@@ -37,6 +37,18 @@ jobs:
           echo "Fetched css:"
           cat ui/styles/output.css
 
+      - name: Fetch shared downloads
+        run: |
+          mkdir -p downloads
+          curl -L \
+          https://raw.githubusercontent.com/carlcidromero/content/refs/heads/main/downloads/macros/Estimated..xml \
+            -o downloads/Estimated..xml
+
+      - name: Inspect fetched css
+        run: |
+          echo "Fetched downloads:"
+          cat downloads/Estimated..xml
+
       - name: Setup NodeJS
         uses: actions/setup-node@v4
         with:
@@ -52,4 +64,3 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
- 
