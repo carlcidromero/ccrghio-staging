@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: Checkout side repo
-        uses: actions/checkout@4
+        uses: actions/checkout@v4
 
       - name: Fetch shared content (raw GitHub)
         run: |
@@ -44,7 +44,7 @@ jobs:
           https://raw.githubusercontent.com/carlcidromero/content/refs/heads/main/downloads/macros/Estimated..xml \
             -o downloads/Estimated..xml
 
-      - name: Inspect fetched css
+      - name: Inspect fetched downloads
         run: |
           echo "Fetched downloads:"
           cat downloads/Estimated..xml
