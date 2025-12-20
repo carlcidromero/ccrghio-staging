@@ -48,3 +48,19 @@ jobs:
         run: |
           echo "Fetched downloads:"
           cat downloads/Estimated..xml
+
+      - name: Setup NodeJS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build HTML
+        run: node ./scripts/build/prod.js
+
+      - name: Upload artifact (for Pages)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
