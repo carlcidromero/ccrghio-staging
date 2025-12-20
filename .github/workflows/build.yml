@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: Checkout side repo
-        uses: actions/checkout@4
+        uses: actions/checkout@v4
 
       - name: Fetch shared content (raw GitHub)
         run: |
@@ -44,7 +44,23 @@ jobs:
           https://raw.githubusercontent.com/carlcidromero/content/refs/heads/main/downloads/macros/Estimated..xml \
             -o downloads/Estimated..xml
 
-      - name: Inspect fetched css
+      - name: Inspect fetched downloads
         run: |
           echo "Fetched downloads:"
           cat downloads/Estimated..xml
+
+      - name: Setup NodeJS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build HTML
+        run: node ./scripts/build/prod.js
+
+      - name: Upload artifact (for Pages)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
