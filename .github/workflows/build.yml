@@ -13,6 +13,9 @@ jobs:
       - name: Checkout side repo
         uses: actions/checkout@v4
 
+      - name: Create docs directory
+        run: mkdir -p docs
+
       - name: Fetch shared content (raw GitHub)
         run: |
           mkdir -p content/pages/home
